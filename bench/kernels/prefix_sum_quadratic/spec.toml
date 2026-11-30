@@ -1,0 +1,22 @@
+name = "prefix_sum_quadratic"
+description = "Inclusive prefix sums, recomputed from scratch for every position."
+tags = ["algorithmic"]
+[[args]]
+name = "a"
+kind = "in"
+type = "int32_t"
+len = "n"
+range = [-1000, 1000]
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "out"
+kind = "out"
+type = "int64_t"
+len = "n"
+[sizes]
+fuzz = [0, 1, 2, 3, 5, 17, 300]
+bench = 30000
+cbmc = [0, 1, 2, 3, 4]

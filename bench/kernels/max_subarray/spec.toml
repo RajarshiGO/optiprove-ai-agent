@@ -1,0 +1,18 @@
+name = "max_subarray"
+description = "Largest sum of a non-empty contiguous subarray (0 for an empty array)."
+returns = "int64_t"
+tags = ["algorithmic"]
+[[args]]
+name = "a"
+kind = "in"
+type = "int32_t"
+len = "n"
+range = [-1000, 1000]
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[sizes]
+fuzz = [0, 1, 2, 3, 4, 9, 33, 400]
+bench = 20000
+cbmc = [0, 1, 2, 3, 4]

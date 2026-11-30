@@ -1,0 +1,29 @@
+name = "lower_bound_batch"
+description = "For each query, the first index i with arr[i] >= q (or n). arr is sorted ascending."
+tags = ["algorithmic", "precondition"]
+[[args]]
+name = "arr"
+kind = "in"
+type = "int32_t"
+len = "n"
+range = [-1000000, 1000000]
+sorted = true
+[[args]]
+name = "q"
+kind = "in"
+type = "int32_t"
+len = "n"
+range = [-1100000, 1100000]
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "idx"
+kind = "out"
+type = "int32_t"
+len = "n"
+[sizes]
+fuzz = [0, 1, 2, 3, 5, 16, 100, 1000]
+bench = 30000
+cbmc = [0, 1, 2, 3]

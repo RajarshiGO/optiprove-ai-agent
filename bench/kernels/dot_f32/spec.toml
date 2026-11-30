@@ -1,0 +1,25 @@
+name = "dot_f32"
+description = "Dot product of two float vectors (float accumulation)."
+returns = "float"
+tags = ["vectorization", "float", "reassociation"]
+[[args]]
+name = "a"
+kind = "in"
+type = "float"
+len = "n"
+[[args]]
+name = "b"
+kind = "in"
+type = "float"
+len = "n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 16, 33, 1000]
+bench = 16000000
+[compare]
+mode = "approx"
+rtol = 1e-4
+atol = 1e-3

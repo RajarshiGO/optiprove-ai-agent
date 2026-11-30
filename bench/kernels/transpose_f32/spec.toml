@@ -1,0 +1,24 @@
+name = "transpose_f32"
+description = "Out-of-place transpose of a square row-major float matrix."
+tags = ["memory", "cache", "float"]
+[[args]]
+name = "a"
+kind = "in"
+type = "float"
+len = "n*n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "b"
+kind = "out"
+type = "float"
+len = "n*n"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 16, 33, 65]
+bench = 4096
+[compare]
+mode = "approx"
+rtol = 0.0
+atol = 0.0

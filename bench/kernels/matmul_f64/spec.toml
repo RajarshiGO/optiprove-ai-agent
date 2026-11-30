@@ -1,0 +1,30 @@
+name = "matmul_f64"
+description = "C = A * B for square row-major double matrices."
+tags = ["memory", "cache", "float"]
+fuzz_trials = 10
+[[args]]
+name = "a"
+kind = "in"
+type = "double"
+len = "n*n"
+[[args]]
+name = "b"
+kind = "in"
+type = "double"
+len = "n*n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "c"
+kind = "out"
+type = "double"
+len = "n*n"
+[sizes]
+fuzz = [0, 1, 2, 3, 5, 8, 17, 33]
+bench = 512
+[compare]
+mode = "approx"
+rtol = 1e-9
+atol = 1e-12

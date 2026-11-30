@@ -1,0 +1,17 @@
+name = "popcount_sum"
+description = "Total number of set bits over an array of 32-bit words."
+returns = "uint64_t"
+tags = ["bit-tricks"]
+[[args]]
+name = "a"
+kind = "in"
+type = "uint32_t"
+len = "n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[sizes]
+fuzz = [0, 1, 2, 3, 8, 31, 1000]
+bench = 4000000
+cbmc = [0, 1, 2]

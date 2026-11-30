@@ -1,0 +1,17 @@
+name = "crc32_bitwise"
+description = "Standard CRC-32 (reflected, polynomial 0xEDB88320) computed bit by bit."
+returns = "uint32_t"
+tags = ["bit-tricks", "table-lookup"]
+[[args]]
+name = "data"
+kind = "in"
+type = "uint8_t"
+len = "n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[sizes]
+fuzz = [0, 1, 2, 3, 4, 5, 8, 13, 1000]
+bench = 4000000
+cbmc = [0, 1, 2]

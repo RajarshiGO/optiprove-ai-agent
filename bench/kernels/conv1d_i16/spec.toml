@@ -1,0 +1,28 @@
+name = "conv1d_i16"
+description = "Valid 1-D convolution of an int16 signal with a 15-tap int16 filter."
+tags = ["vectorization"]
+[[args]]
+name = "x"
+kind = "in"
+type = "int16_t"
+len = "n + 14"
+range = [-1000, 1000]
+[[args]]
+name = "w"
+kind = "in"
+type = "int16_t"
+len = "15"
+range = [-100, 100]
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "y"
+kind = "out"
+type = "int32_t"
+len = "n"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 16, 33, 500]
+bench = 16000000
+cbmc = [0, 1, 2]

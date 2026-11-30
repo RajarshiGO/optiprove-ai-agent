@@ -1,0 +1,28 @@
+name = "matmul_i32"
+description = "C = A * B for square row-major int32 matrices."
+tags = ["memory", "cache"]
+[[args]]
+name = "a"
+kind = "in"
+type = "int32_t"
+len = "n*n"
+range = [-100, 100]
+[[args]]
+name = "b"
+kind = "in"
+type = "int32_t"
+len = "n*n"
+range = [-100, 100]
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "c"
+kind = "out"
+type = "int32_t"
+len = "n*n"
+[sizes]
+fuzz = [0, 1, 2, 3, 5, 8, 17, 33]
+bench = 512
+cbmc = [0, 1, 2, 3]

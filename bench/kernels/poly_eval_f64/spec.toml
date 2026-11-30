@@ -1,0 +1,30 @@
+name = "poly_eval_f64"
+description = "Evaluate a degree-7 polynomial at many points using pow()."
+tags = ["strength-reduction", "float"]
+[[args]]
+name = "x"
+kind = "in"
+type = "double"
+len = "n"
+range = [-2.0, 2.0]
+[[args]]
+name = "c"
+kind = "in"
+type = "double"
+len = "8"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "y"
+kind = "out"
+type = "double"
+len = "n"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 33, 1000]
+bench = 2000000
+[compare]
+mode = "approx"
+rtol = 1e-10
+atol = 1e-12

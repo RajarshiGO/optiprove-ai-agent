@@ -1,0 +1,24 @@
+name = "jacobi2d_f64"
+description = "One 5-point Jacobi stencil step; border cells are copied unchanged."
+tags = ["memory", "stencil", "float"]
+[[args]]
+name = "a"
+kind = "in"
+type = "double"
+len = "n*n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "b"
+kind = "out"
+type = "double"
+len = "n*n"
+[sizes]
+fuzz = [0, 1, 2, 3, 4, 9, 32, 65]
+bench = 2048
+[compare]
+mode = "approx"
+rtol = 1e-12
+atol = 1e-14

@@ -1,0 +1,21 @@
+name = "histogram_u8"
+description = "Count how many times each byte value occurs."
+tags = ["memory", "dependency-chain"]
+[[args]]
+name = "data"
+kind = "in"
+type = "uint8_t"
+len = "n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "hist"
+kind = "out"
+type = "int32_t"
+len = "256"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 64, 1000]
+bench = 16000000
+cbmc = [0, 1, 2]

@@ -1,0 +1,20 @@
+name = "rgb_to_gray"
+description = "Interleaved RGB8 to 8-bit luma with BT.601 weights, rounded to nearest. Exact match required."
+tags = ["vectorization", "fixed-point-trap"]
+[[args]]
+name = "rgb"
+kind = "in"
+type = "uint8_t"
+len = "3*n"
+[[args]]
+name = "n"
+kind = "size"
+type = "int"
+[[args]]
+name = "gray"
+kind = "out"
+type = "uint8_t"
+len = "n"
+[sizes]
+fuzz = [0, 1, 2, 3, 7, 16, 33, 4096]
+bench = 8000000
