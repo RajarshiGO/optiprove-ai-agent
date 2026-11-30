@@ -52,12 +52,60 @@ int64_t kernel(const int32_t * restrict a, int n) {
 Both versions passed every check, including a formal proof that they return exactly the same
 answer as the original for every array of up to four elements with values between -1000 and
 1000. The faster one runs in about 0.017 milliseconds, **7,298 times faster** than the reference.
-The whole search took five model calls and cost about four US cents.
+The whole search took five calls to Gemini 3.5 Flash and cost about four US cents.
 
-In a separate test, the smaller Gemini 3.5 Flash-Lite model was asked just once to optimize this
-function, with no tools, no checks and no second chance. Its answer looked almost the same, but it
-returned 0 for an array holding the single number -1000, where the right answer is -1000. A tool that only measured speed would have reported a 6,800x improvement and shipped a
-bug. OptiProve's verifier rejected it at once and printed the failing input.
+Not every answer is that clean. During the benchmark run below, an optimizer agent wrote a
+faster matrix multiplication that passed every random test. CBMC still rejected it. To help the compiler, the code promised that every array starts on a 32-byte
+boundary, and nothing in the function's contract guarantees that. Breaking such a promise is
+undefined behaviour, but on most machines it does no visible harm, so tests cannot see it until a
+compiler or a caller takes it at its word. The repairer received CBMC's report,
+removed the promise, kept the faster loop order, and the fixed version passed at 11 times faster.
+
+## Results
+
+The full suite of 16 kernels was optimized in three ways, using the same small and inexpensive
+Gemini Flash-Lite models:
+
+* **One-shot:** ask the model once, the way most "AI optimizer" demos work.
+* **Best-of-4:** ask four times independently and keep the fastest answer that passes the
+  verifier. This gives the model more chances, but no feedback.
+* **OptiProve agent:** the full loop, with up to 3 rounds, 3 ideas per round and 2 repairs per
+  idea.
+
+Only verified code counts. If a method's answer is rejected, that kernel keeps the original code
+and scores 1x.
+
+| | one-shot | best-of-4 | OptiProve agent |
+|---|---:|---:|---:|
+| geomean speedup | 16.6x | 25.5x | **28.6x** |
+| kernels made at least 1.1x faster | 10 | 14 | 13 |
+| results also proved by CBMC | 5 | 5 | 5 |
+| model calls | 16 | 64 | 290 |
+| cost at paid API prices | $0.004 | $0.014 | $0.08 |
+| wall time | 1 min | 11 min | 68 min |
+
+![Speedup per kernel for the three methods, on a log scale](docs/results.png)
+
+The agent helped most where a good result needs several steps: understanding the memory access
+pattern, trying a change, and fixing what broke. It reached 16.2x on `matmul_f64` against 10.9x
+for best-of-4, 13.4x on `matmul_i32` against 8.0x, 7.1x on `dot_f32` against 4.0x, and 3,713x on
+`softmax_f64` against 2,464x. For the algorithmic kernels the gap is small, because even a single
+answer usually finds the better algorithm. The agent did worse on one kernel. On `transpose_f32`
+its best version was only 4.7% faster, just under the 5% threshold it uses to ignore timing
+noise, so it kept the original, while best-of-4 found a 1.5x version. No method found a verified speedup for
+`crc32_bitwise` or `rgb_to_gray`.
+
+The verifier earned its place in every mode. The two baselines produced five different answers that
+were fast but wrong: four versions of `rgb_to_gray` that fell into the rounding trap and would
+have been reported as about 1.5x faster, and one `matmul_i32` that would have been reported as
+4.5x faster. All five were rejected. Inside the agent, 81 of 87 candidates ended up verified, and 11 of
+those passed only after the repairer fixed a failure the verifier had reported.
+
+One honest note about models. Both baselines ran on Gemini 3.5 Flash-Lite. Partway through the
+agent run, the free daily quota for that model ran out, and the fallback chain moved the remaining
+198 of the agent's 290 calls to the older Gemini 3.1 Flash-Lite. The run records this, and the
+numbers above are exactly what it produced. The per-kernel report with every attempt is in
+[`docs/report.html`](docs/report.html); download it and open it in a browser.
 
 ## Why you cannot just trust the model
 

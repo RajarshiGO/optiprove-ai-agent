@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>OptiProve Results</title>
+<style>
+:root{--surface:#fcfcfb;--panel:#f3f2ef;--text:#0b0b0b;--text2:#52514e;--muted:#8a8984;
+--grid:#e4e3df;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--good:#0a7a33;--bad:#c62828;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--surface:#1a1a19;
+--panel:#242422;--text:#f0efec;--text2:#c3c2b7;--muted:#8f8e86;--grid:#34332f;--s1:#3987e5;
+--s2:#d95926;--s3:#199e70;--good:#4cc27a;--bad:#ef6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--surface:#1a1a19;--panel:#242422;--text:#f0efec;--text2:#c3c2b7;
+--muted:#8f8e86;--grid:#34332f;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--good:#4cc27a;
+--bad:#ef6b6b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--text);
+font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 16px 64px}h1{font-size:28px;margin:0 0 4px}
+h2{font-size:19px;margin:40px 0 12px}.sub{color:var(--text2);margin:0 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{background:var(--panel);border-radius:10px;padding:14px 16px}.tile b{display:block;
+font-size:26px;font-variant-numeric:tabular-nums}.tile span{color:var(--text2);font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--text2);font-size:13px;margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;
+vertical-align:-1px}.chart{width:100%;overflow-x:auto}svg text{fill:var(--text2);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,
+td:first-child{text-align:left}th{color:var(--text2);font-weight:600}.tw{overflow-x:auto}
+.ok{color:var(--good)}.no{color:var(--bad)}details{background:var(--panel);border-radius:10px;
+padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+pre{background:var(--surface);padding:12px;border-radius:8px;overflow-x:auto;font-size:12.5px}
+.step{font-size:13px;color:var(--text2);margin:2px 0 2px 12px}#tip{position:fixed;
+pointer-events:none;background:var(--text);color:var(--surface);padding:6px 9px;
+border-radius:6px;font-size:12px;display:none;z-index:9}
+</style></head><body><main>
+<h1>OptiProve results</h1>
+<p class="sub">LLM agents propose C optimizations; sanitizers, differential fuzzing and CBMC decide.
+Speedups are against the reference compiled with the same -O3 flags. Rejected outputs count as 1×.</p>
+<div class="tiles"><div class=tile><b>28.60×</b><span>geomean speedup over the -O3 reference</span></div><div class=tile><b>13/16</b><span>kernels made ≥1.1× faster</span></div><div class=tile><b>5</b><span>results also proved with CBMC</span></div><div class=tile><b>$0.08</b><span>LLM cost (gemini-3.5-flash-lite x92, gemini-3.1-flash-lite x198)</span></div><div class=tile><b>6%</b><span>one-shot LLM answers that were wrong code</span></div></div>
+<h2>Speedup per kernel (log scale)</h2><div class="legend"><span><i style="background:var(--s1)"></i>One-shot LLM</span><span><i style="background:var(--s2)"></i>Best-of-k, no feedback</span><span><i style="background:var(--s3)"></i>OptiProve agent</span></div>
+<div class="chart"><svg viewBox="0 0 800 772" width="100%" role="img" aria-label="Speedup per kernel by method, log scale"><line x1="170.0" x2="170.0" y1="20" y2="752" stroke="var(--grid)"/><text x="170.0" y="14" text-anchor="middle">1×</text><line x1="207.5" x2="207.5" y1="20" y2="752" stroke="var(--grid)"/><text x="207.5" y="14" text-anchor="middle">2×</text><line x1="257.0" x2="257.0" y1="20" y2="752" stroke="var(--grid)"/><text x="257.0" y="14" text-anchor="middle">5×</text><line x1="294.4" x2="294.4" y1="20" y2="752" stroke="var(--grid)"/><text x="294.4" y="14" text-anchor="middle">10×</text><line x1="331.9" x2="331.9" y1="20" y2="752" stroke="var(--grid)"/><text x="331.9" y="14" text-anchor="middle">20×</text><line x1="381.4" x2="381.4" y1="20" y2="752" stroke="var(--grid)"/><text x="381.4" y="14" text-anchor="middle">50×</text><line x1="418.9" x2="418.9" y1="20" y2="752" stroke="var(--grid)"/><text x="418.9" y="14" text-anchor="middle">100×</text><line x1="456.4" x2="456.4" y1="20" y2="752" stroke="var(--grid)"/><text x="456.4" y="14" text-anchor="middle">200×</text><line x1="505.9" x2="505.9" y1="20" y2="752" stroke="var(--grid)"/><text x="505.9" y="14" text-anchor="middle">500×</text><line x1="543.3" x2="543.3" y1="20" y2="752" stroke="var(--grid)"/><text x="543.3" y="14" text-anchor="middle">1000×</text><line x1="580.8" x2="580.8" y1="20" y2="752" stroke="var(--grid)"/><text x="580.8" y="14" text-anchor="middle">2000×</text><line x1="630.3" x2="630.3" y1="20" y2="752" stroke="var(--grid)"/><text x="630.3" y="14" text-anchor="middle">5000×</text><text x="160" y="46.5" text-anchor="end">prefix_sum_quadratic</text><rect x="170" y="28" width="516.0" height="9" rx="3" fill="var(--s1)" data-tip="prefix_sum_quadratic · One-shot LLM: 14022.16× (fuzz+proof)"/><rect x="170" y="39" width="516.8" height="9" rx="3" fill="var(--s2)" data-tip="prefix_sum_quadratic · Best-of-k, no feedback: 14219.63× (fuzz+proof)"/><rect x="170" y="50" width="516.9" height="9" rx="3" fill="var(--s3)" data-tip="prefix_sum_quadratic · OptiProve agent: 14232.80× (fuzz+proof)"/><text x="692.9" y="58">14232.8×</text><text x="160" y="91.5" text-anchor="end">max_subarray</text><rect x="170" y="73" width="484.7" height="9" rx="3" fill="var(--s1)" data-tip="max_subarray · One-shot LLM: 7846.63× (fuzz+proof)"/><rect x="170" y="84" width="485.2" height="9" rx="3" fill="var(--s2)" data-tip="max_subarray · Best-of-k, no feedback: 7919.19× (fuzz+proof)"/><rect x="170" y="95" width="487.8" height="9" rx="3" fill="var(--s3)" data-tip="max_subarray · OptiProve agent: 8306.62× (fuzz+proof)"/><text x="663.8" y="103">8306.6×</text><text x="160" y="136.5" text-anchor="end">softmax_f64</text><rect x="170" y="118" width="422.0" height="9" rx="3" fill="var(--s1)" data-tip="softmax_f64 · One-shot LLM: 2462.68× (fuzz)"/><rect x="170" y="129" width="422.1" height="9" rx="3" fill="var(--s2)" data-tip="softmax_f64 · Best-of-k, no feedback: 2464.19× (fuzz)"/><rect x="170" y="140" width="444.2" height="9" rx="3" fill="var(--s3)" data-tip="softmax_f64 · OptiProve agent: 3712.57× (fuzz)"/><text x="620.2" y="148">3712.6×</text><text x="160" y="181.5" text-anchor="end">lower_bound_batch</text><rect x="170" y="163" width="233.0" height="9" rx="3" fill="var(--s1)" data-tip="lower_bound_batch · One-shot LLM: 74.51× (fuzz+proof)"/><rect x="170" y="174" width="233.5" height="9" rx="3" fill="var(--s2)" data-tip="lower_bound_batch · Best-of-k, no feedback: 75.28× (fuzz+proof)"/><rect x="170" y="185" width="238.7" height="9" rx="3" fill="var(--s3)" data-tip="lower_bound_batch · OptiProve agent: 82.85× (fuzz+proof)"/><text x="414.7" y="193">82.9×</text><text x="160" y="226.5" text-anchor="end">poly_eval_f64</text><rect x="170" y="208" width="222.3" height="9" rx="3" fill="var(--s1)" data-tip="poly_eval_f64 · One-shot LLM: 61.17× (fuzz)"/><rect x="170" y="219" width="235.0" height="9" rx="3" fill="var(--s2)" data-tip="poly_eval_f64 · Best-of-k, no feedback: 77.30× (fuzz)"/><rect x="170" y="230" width="234.8" height="9" rx="3" fill="var(--s3)" data-tip="poly_eval_f64 · OptiProve agent: 77.12× (fuzz)"/><text x="410.8" y="238">77.1×</text><text x="160" y="271.5" text-anchor="end">popcount_sum</text><rect x="170" y="253" width="217.5" height="9" rx="3" fill="var(--s1)" data-tip="popcount_sum · One-shot LLM: 55.91× (fuzz+proof)"/><rect x="170" y="264" width="217.8" height="9" rx="3" fill="var(--s2)" data-tip="popcount_sum · Best-of-k, no feedback: 56.31× (fuzz+proof)"/><rect x="170" y="275" width="217.8" height="9" rx="3" fill="var(--s3)" data-tip="popcount_sum · OptiProve agent: 56.22× (fuzz+proof)"/><text x="393.8" y="283">56.2×</text><text x="160" y="316.5" text-anchor="end">jacobi2d_f64</text><rect x="170" y="298" width="210.8" height="9" rx="3" fill="var(--s1)" data-tip="jacobi2d_f64 · One-shot LLM: 49.40× (fuzz)"/><rect x="170" y="309" width="214.2" height="9" rx="3" fill="var(--s2)" data-tip="jacobi2d_f64 · Best-of-k, no feedback: 52.66× (fuzz)"/><rect x="170" y="320" width="215.7" height="9" rx="3" fill="var(--s3)" data-tip="jacobi2d_f64 · OptiProve agent: 54.09× (fuzz)"/><text x="391.7" y="328">54.1×</text><text x="160" y="361.5" text-anchor="end">matmul_f64</text><rect x="170" y="343" width="2.0" height="9" rx="3" fill="var(--s1)" data-tip="matmul_f64 · One-shot LLM: 1.00× (none)"/><rect x="170" y="354" width="129.3" height="9" rx="3" fill="var(--s2)" data-tip="matmul_f64 · Best-of-k, no feedback: 10.93× (fuzz)"/><rect x="170" y="365" width="150.6" height="9" rx="3" fill="var(--s3)" data-tip="matmul_f64 · OptiProve agent: 16.21× (fuzz)"/><text x="326.6" y="373">16.2×</text><text x="160" y="406.5" text-anchor="end">matmul_i32</text><rect x="170" y="388" width="2.0" height="9" rx="3" fill="var(--s1)" data-tip="matmul_i32 · One-shot LLM: 1.00× (none)"/><rect x="170" y="399" width="112.3" height="9" rx="3" fill="var(--s2)" data-tip="matmul_i32 · Best-of-k, no feedback: 7.99× (fuzz)"/><rect x="170" y="410" width="140.2" height="9" rx="3" fill="var(--s3)" data-tip="matmul_i32 · OptiProve agent: 13.40× (fuzz)"/><text x="316.2" y="418">13.4×</text><text x="160" y="451.5" text-anchor="end">dot_f32</text><rect x="170" y="433" width="74.7" height="9" rx="3" fill="var(--s1)" data-tip="dot_f32 · One-shot LLM: 3.98× (fuzz)"/><rect x="170" y="444" width="74.9" height="9" rx="3" fill="var(--s2)" data-tip="dot_f32 · Best-of-k, no feedback: 4.00× (fuzz)"/><rect x="170" y="455" width="105.9" height="9" rx="3" fill="var(--s3)" data-tip="dot_f32 · OptiProve agent: 7.09× (fuzz)"/><text x="281.9" y="463">7.1×</text><text x="160" y="496.5" text-anchor="end">conv1d_i16</text><rect x="170" y="478" width="2.0" height="9" rx="3" fill="var(--s1)" data-tip="conv1d_i16 · One-shot LLM: 1.00× (none)"/><rect x="170" y="489" width="88.0" height="9" rx="3" fill="var(--s2)" data-tip="conv1d_i16 · Best-of-k, no feedback: 5.10× (fuzz)"/><rect x="170" y="500" width="88.2" height="9" rx="3" fill="var(--s3)" data-tip="conv1d_i16 · OptiProve agent: 5.11× (fuzz)"/><text x="264.2" y="508">5.1×</text><text x="160" y="541.5" text-anchor="end">gcd_pairs</text><rect x="170" y="523" width="34.2" height="9" rx="3" fill="var(--s1)" data-tip="gcd_pairs · One-shot LLM: 1.88× (fuzz)"/><rect x="170" y="534" width="35.2" height="9" rx="3" fill="var(--s2)" data-tip="gcd_pairs · Best-of-k, no feedback: 1.92× (fuzz)"/><rect x="170" y="545" width="44.1" height="9" rx="3" fill="var(--s3)" data-tip="gcd_pairs · OptiProve agent: 2.26× (fuzz)"/><text x="220.1" y="553">2.3×</text><text x="160" y="586.5" text-anchor="end">histogram_u8</text><rect x="170" y="568" width="12.5" height="9" rx="3" fill="var(--s1)" data-tip="histogram_u8 · One-shot LLM: 1.26× (fuzz+proof)"/><rect x="170" y="579" width="13.6" height="9" rx="3" fill="var(--s2)" data-tip="histogram_u8 · Best-of-k, no feedback: 1.28× (fuzz+proof)"/><rect x="170" y="590" width="15.0" height="9" rx="3" fill="var(--s3)" data-tip="histogram_u8 · OptiProve agent: 1.32× (fuzz+proof)"/><text x="191.0" y="598">1.3×</text><text x="160" y="631.5" text-anchor="end">crc32_bitwise</text><rect x="170" y="613" width="2.0" height="9" rx="3" fill="var(--s1)" data-tip="crc32_bitwise · One-shot LLM: 1.00× (none)"/><rect x="170" y="624" width="2.0" height="9" rx="3" fill="var(--s2)" data-tip="crc32_bitwise · Best-of-k, no feedback: 1.00× (none)"/><rect x="170" y="635" width="2.0" height="9" rx="3" fill="var(--s3)" data-tip="crc32_bitwise · OptiProve agent: 1.00× (none)"/><text x="178.0" y="643">1.0×</text><text x="160" y="676.5" text-anchor="end">rgb_to_gray</text><rect x="170" y="658" width="2.0" height="9" rx="3" fill="var(--s1)" data-tip="rgb_to_gray · One-shot LLM: 1.00× (none)"/><rect x="170" y="669" width="2.0" height="9" rx="3" fill="var(--s2)" data-tip="rgb_to_gray · Best-of-k, no feedback: 1.00× (none)"/><rect x="170" y="680" width="2.0" height="9" rx="3" fill="var(--s3)" data-tip="rgb_to_gray · OptiProve agent: 1.00× (none)"/><text x="178.0" y="688">1.0×</text><text x="160" y="721.5" text-anchor="end">transpose_f32</text><rect x="170" y="703" width="2.7" height="9" rx="3" fill="var(--s1)" data-tip="transpose_f32 · One-shot LLM: 1.05× (fuzz)"/><rect x="170" y="714" width="22.1" height="9" rx="3" fill="var(--s2)" data-tip="transpose_f32 · Best-of-k, no feedback: 1.50× (fuzz)"/><rect x="170" y="725" width="2.0" height="9" rx="3" fill="var(--s3)" data-tip="transpose_f32 · OptiProve agent: 1.00× (none)"/><text x="178.0" y="733">1.0×</text><line x1="170" x2="170" y1="20" y2="752" stroke="var(--muted)"/></svg></div>
+<h2>Methods</h2><div class="tw"><table><tr><th>method</th><th>geomean</th><th>improved</th>
+<th>LLM calls</th><th>cost</th><th>time s</th><th>models that answered</th></tr><tr><td>One-shot LLM</td><td>16.62×</td><td>10</td><td>16</td><td>$0.004</td><td>67</td><td>gemini-3.5-flash-lite</td></tr><tr><td>Best-of-k, no feedback</td><td>25.48×</td><td>14</td><td>64</td><td>$0.014</td><td>648</td><td>gemini-3.5-flash-lite</td></tr><tr><td>OptiProve agent</td><td>28.60×</td><td>13</td><td>290</td><td>$0.079</td><td>4057</td><td>gemini-3.5-flash-lite x92, gemini-3.1-flash-lite x198</td></tr></table></div>
+<h2>Per kernel</h2><div class="tw"><table><tr><th>kernel</th><th>One-shot LLM</th><th>Best-of-k, no feedback</th><th>OptiProve agent</th><th>verification</th></tr>
+<tr><td>prefix_sum_quadratic</td><td>14022.16×</td><td>14219.63×</td><td>14232.80×</td><td>fuzz+proof</td></tr><tr><td>max_subarray</td><td>7846.63×</td><td>7919.19×</td><td>8306.62×</td><td>fuzz+proof</td></tr><tr><td>softmax_f64</td><td>2462.68×</td><td>2464.19×</td><td>3712.57×</td><td>fuzz</td></tr><tr><td>lower_bound_batch</td><td>74.51×</td><td>75.28×</td><td>82.85×</td><td>fuzz+proof</td></tr><tr><td>poly_eval_f64</td><td>61.17×</td><td>77.30×</td><td>77.12×</td><td>fuzz</td></tr><tr><td>popcount_sum</td><td>55.91×</td><td>56.31×</td><td>56.22×</td><td>fuzz+proof</td></tr><tr><td>jacobi2d_f64</td><td>49.40×</td><td>52.66×</td><td>54.09×</td><td>fuzz</td></tr><tr><td>matmul_f64</td><td>1.00×</td><td>10.93×</td><td>16.21×</td><td>fuzz</td></tr><tr><td>matmul_i32</td><td>1.00×</td><td>7.99×</td><td>13.40×</td><td>fuzz</td></tr><tr><td>dot_f32</td><td>3.98×</td><td>4.00×</td><td>7.09×</td><td>fuzz</td></tr><tr><td>conv1d_i16</td><td>1.00×</td><td>5.10×</td><td>5.11×</td><td>fuzz</td></tr><tr><td>gcd_pairs</td><td>1.88×</td><td>1.92×</td><td>2.26×</td><td>fuzz</td></tr><tr><td>histogram_u8</td><td>1.26×</td><td>1.28×</td><td>1.32×</td><td>fuzz+proof</td></tr><tr><td>crc32_bitwise</td><td>1.00×</td><td>1.00×</td><td>1.00×</td><td>none</td></tr><tr><td>rgb_to_gray</td><td>1.00×</td><td>1.00×</td><td>1.00×</td><td>none</td></tr><tr><td>transpose_f32</td><td>1.05×</td><td>1.50×</td><td>1.00×</td><td>none</td></tr></table></div>
+<h2>What the agent tried</h2><details><summary>prefix_sum_quadratic — 14232.80× · fuzz+proof</summary><div class="step">round 1 · <b>Algorithmic optimization: O(n) prefix sum calculation</b>: <span class="ok">pass 14070.67×</span></div><div class="step">round 1 · <b>Vectorization-friendly O(n) loop structure</b>: <span class="ok">pass 14134.12×</span></div><div class="step">round 2 · <b>Manual Loop Unrolling</b>: <span class="ok">pass 14701.31×</span></div><div class="step">round 2 · <b>Compiler Hints and Alignment Assumptions</b>: <span class="no">compile</span> → <span class="ok">pass 14176.58×</span></div><div class="step">round 3 · <b>Vectorization via Block-Based Prefix Sums</b>: <span class="ok">pass 14746.63×</span></div><div class="step">round 3 · <b>Compiler Hints and Pointer Aliasing Assumptions</b>: <span class="no">compile</span> → <span class="ok">pass 14179.13×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+void kernel(const int32_t *a, int n, int64_t *out) {
+    if (n &lt;= 0) {
+        return;
+    }
+    int64_t current_sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        current_sum += (int64_t)a[i];
+        out[i] = current_sum;
+    }
+}
+</code></pre></details><details><summary>max_subarray — 8306.62× · fuzz+proof</summary><div class="step">round 1 · <b>Kadane&#x27;s Algorithm (O(n))</b>: <span class="no">compile</span> → <span class="ok">pass 6005.24×</span></div><div class="step">round 1 · <b>Unrolled Kadane&#x27;s Algorithm</b>: <span class="ok">pass 7846.76×</span></div><div class="step">round 2 · <b>Manual Loop Unrolling and Dependency Breaking</b>: <span class="ok">pass 8254.29×</span></div><div class="step">round 2 · <b>Use 32-bit arithmetic for intermediate calculations</b>: <span class="ok">pass 5986.13×</span></div><div class="step">round 3 · <b>Prefix sum transformation for vectorization</b>: <span class="ok">pass 6102.71×</span></div><div class="step">round 3 · <b>Standard Kadane&#x27;s with minimal branching</b>: <span class="no">compile</span> → <span class="ok">pass 7865.55×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+int64_t kernel(const int32_t *a, int n) {
+    if (n &lt;= 0) return 0;
+    int64_t max_so_far = (int64_t)a[0];
+    int64_t current_max = (int64_t)a[0];
+    int i = 1;
+    for (; i &lt;= n - 4; i += 4) {
+        int64_t v0 = (int64_t)a[i];
+        int64_t v1 = (int64_t)a[i + 1];
+        int64_t v2 = (int64_t)a[i + 2];
+        int64_t v3 = (int64_t)a[i + 3];
+        current_max = (current_max + v0 &gt; v0) ? (current_max + v0) : v0;
+        if (current_max &gt; max_so_far) max_so_far = current_max;
+        current_max = (current_max + v1 &gt; v1) ? (current_max + v1) : v1;
+        if (current_max &gt; max_so_far) max_so_far = current_max;
+        current_max = (current_max + v2 &gt; v2) ? (current_max + v2) : v2;
+        if (current_max &gt; max_so_far) max_so_far = current_max;
+        current_max = (current_max + v3 &gt; v3) ? (current_max + v3) : v3;
+        if (current_max &gt; max_so_far) max_so_far = current_max;
+    }
+    for (; i &lt; n; i++) {
+        int64_t val = (int64_t)a[i];
+        current_max = (current_max + val &gt; val) ? (current_max + val) : val;
+        if (current_max &gt; max_so_far) max_so_far = current_max;
+    }
+    return max_so_far;
+}
+</code></pre></details><details><summary>softmax_f64 — 3712.57× · fuzz</summary><div class="step">round 1 · <b>Algorithmic Optimization: O(n) implementation</b>: <span class="ok">pass 3732.49×</span></div><div class="step">round 1 · <b>Enable Auto-vectorization</b>: <span class="ok">pass 3702.10×</span></div><div class="step">round 2 · <b>Manual Loop Unrolling and Cache Blocking</b>: <span class="ok">pass 2379.42×</span></div><div class="step">round 2 · <b>Fast Exp Approximation</b>: <span class="ok">pass 3702.01×</span></div><div class="step">round 3 · <b>Improve Vectorization and Loop Structure</b>: <span class="ok">pass 2376.58×</span></div><div class="step">round 3 · <b>Vectorized Math Approximation</b>: <span class="ok">pass 2379.55×</span></div><pre><code>#include &lt;math.h&gt;
+
+void kernel(const double *restrict x, int n, double *restrict y) {
+    if (n &lt;= 0) return;
+    if (n == 1) {
+        y[0] = 1.0;
+        return;
+    }
+    double m = x[0];
+    for (int i = 1; i &lt; n; i++) {
+        if (x[i] &gt; m) m = x[i];
+    }
+    double s = 0.0;
+    for (int i = 0; i &lt; n; i++) {
+        y[i] = exp(x[i] - m);
+        s += y[i];
+    }
+    double inv_s = 1.0 / s;
+    for (int i = 0; i &lt; n; i++) {
+        y[i] *= inv_s;
+    }
+}
+</code></pre></details><details><summary>lower_bound_batch — 82.85× · fuzz+proof</summary><div class="step">round 1 · <b>Binary Search Implementation</b>: <span class="no">compile</span> → <span class="ok">pass 74.86×</span></div><div class="step">round 1 · <b>Branchless/Hybrid Binary Search</b>: <span class="ok">pass 75.09×</span></div><div class="step">round 2 · <b>Unrolled/Fixed-Depth Binary Search</b>: <span class="ok">pass 82.99×</span></div><div class="step">round 2 · <b>Hybrid Search with Galloping/Linear Thresholding</b>: <span class="ok">pass 81.34×</span></div><div class="step">round 3 · <b>SIMD-Parallel Binary Search (Vector-over-Queries)</b>: <span class="no">fuzz</span> → <span class="ok">pass 75.12×</span></div><div class="step">round 3 · <b>Cache-friendly Blocked Binary Search</b>: <span class="ok">pass 77.37×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+void kernel(const int32_t *arr, const int32_t *q, int n, int32_t *idx) {
+    if (n &lt;= 0) return;
+    for (int t = 0; t &lt; n; t++) {
+        int32_t val = q[t];
+        int32_t low = 0;
+        int32_t high = n;
+        int32_t range = n;
+        while (range &gt; 0) {
+            int32_t half = range &gt;&gt; 1;
+            int32_t mid = low + half;
+            int32_t cond = (arr[mid] &lt; val);
+            low = cond ? (mid + 1) : low;
+            range = cond ? (range - half - 1) : half;
+        }
+        idx[t] = low;
+    }
+}
+</code></pre></details><details><summary>poly_eval_f64 — 77.12× · fuzz</summary><div class="step">round 1 · <b>Horner&#x27;s Method</b>: <span class="ok">pass 77.06×</span></div><div class="step">round 1 · <b>Loop Unrolling</b>: <span class="ok">pass 76.97×</span></div><div class="step">round 2 · <b>Improve alias analysis with restrict and assume</b>: <span class="ok">pass 75.65×</span></div><div class="step">round 2 · <b>Manual loop unrolling for better ILP</b>: <span class="ok">pass 14.29×</span></div><div class="step">round 3 · <b>Explicit restrict pointers</b>: <span class="ok">pass 77.07×</span></div><div class="step">round 3 · <b>Manual loop unrolling</b>: <span class="ok">pass 79.38×</span></div><pre><code>void kernel(const double *x, const double *c, int n, double *y) { for (int i = 0; i &lt; n; i++) { double xi = x[i]; double res = c[7]; res = res * xi + c[6]; res = res * xi + c[5]; res = res * xi + c[4]; res = res * xi + c[3]; res = res * xi + c[2]; res = res * xi + c[1]; res = res * xi + c[0]; y[i] = res; } }
+</code></pre></details><details><summary>popcount_sum — 56.22× · fuzz+proof</summary><div class="step">round 1 · <b>Use __builtin_popcount for bit counting</b>: <span class="ok">pass 28.95×</span></div><div class="step">round 1 · <b>Manual loop unrolling</b>: <span class="ok">pass 56.35×</span></div><div class="step">round 2 · <b>Increased loop unrolling and dependency reduction</b>: <span class="ok">pass 50.27×</span></div><div class="step">round 2 · <b>Improved loop structure for better SIMD utilization</b>: <span class="ok">pass 51.99×</span></div><div class="step">round 3 · <b>Multiple Accumulators for Dependency Reduction</b>: <span class="ok">pass 55.81×</span></div><div class="step">round 3 · <b>Increased Loop Unrolling Factor</b>: <span class="ok">pass 54.10×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+uint64_t kernel(const uint32_t *restrict a, int n) {
+    uint64_t total = 0;
+    int i = 0;
+    int n_unrolled = n - (n % 4);
+    for (; i &lt; n_unrolled; i += 4) {
+        total += __builtin_popcount(a[i]);
+        total += __builtin_popcount(a[i + 1]);
+        total += __builtin_popcount(a[i + 2]);
+        total += __builtin_popcount(a[i + 3]);
+    }
+    for (; i &lt; n; i++) {
+        total += __builtin_popcount(a[i]);
+    }
+    return total;
+}
+</code></pre></details><details><summary>jacobi2d_f64 — 54.09× · fuzz</summary><div class="step">round 1 · <b>Loop Splitting for Vectorization</b>: <span class="ok">pass 50.61×</span></div><div class="step">round 1 · <b>Loop Reordering for Cache Locality</b>: <span class="ok">pass 23.20×</span></div><div class="step">round 2 · <b>Flattened 1D loop with explicit pointer arithmetic</b>: <span class="ok">pass 55.57×</span></div><div class="step">round 2 · <b>Manual loop unrolling of the inner stencil loop</b>: <span class="ok">pass 3.85×</span></div><div class="step">round 3 · <b>Loop Tiling for Cache Locality</b>: <span class="ok">pass 29.08×</span></div><div class="step">round 3 · <b>Manual Unrolling and Vectorization Hinting</b>: <span class="ok">pass 3.30×</span></div><pre><code>void kernel(const double *restrict a, int n, double *restrict b) { if (n &lt;= 0) return; for (int i = 0; i &lt; n; i++) { b[i * n] = a[i * n]; b[i * n + (n - 1)] = a[i * n + (n - 1)]; } for (int j = 1; j &lt; n - 1; j++) { b[j] = a[j]; b[(n - 1) * n + j] = a[(n - 1) * n + j]; } for (int i = 1; i &lt; n - 1; i++) { const double *restrict prev = &amp;a[(i - 1) * n]; const double *restrict curr = &amp;a[i * n]; const double *restrict next = &amp;a[(i + 1) * n]; double *restrict out = &amp;b[i * n]; for (int j = 1; j &lt; n - 1; j++) { out[j] = 0.2 * (curr[j] + prev[j] + next[j] + curr[j - 1] + curr[j + 1]); } } }
+</code></pre></details><details><summary>matmul_f64 — 16.21× · fuzz</summary><div class="step">round 1 · <b>IKJ Loop Reordering</b>: <span class="ok">pass 15.74×</span></div><div class="step">round 1 · <b>Cache Blocking (Tiling)</b>: <span class="ok">pass 9.06×</span></div><div class="step">round 2 · <b>Tiled IKJ Matrix Multiplication</b>: <span class="ok">pass 8.92×</span></div><div class="step">round 2 · <b>Manual Inner Loop Unrolling</b>: <span class="ok">pass 0.84×</span></div><div class="step">round 3 · <b>Inner Loop Unrolling (j-loop)</b>: <span class="ok">pass 0.68×</span></div><div class="step">round 3 · <b>Register Accumulation for C-matrix elements</b>: <span class="no">compile</span> → <span class="ok">pass 8.99×</span></div><pre><code>void kernel(const double *restrict a, const double *restrict b, int n, double *restrict c) { for (int i = 0; i &lt; n * n; i++) { c[i] = 0.0; } for (int i = 0; i &lt; n; i++) { for (int k = 0; k &lt; n; k++) { double r = a[i * n + k]; const double *b_row = &amp;b[k * n]; double *c_row = &amp;c[i * n]; for (int j = 0; j &lt; n; j++) { c_row[j] += r * b_row[j]; } } } }
+</code></pre></details><details><summary>matmul_i32 — 13.40× · fuzz</summary><div class="step">round 1 · <b>Loop Reordering (IKJ)</b>: <span class="ok">pass 11.19×</span></div><div class="step">round 1 · <b>Cache Blocking (Tiling)</b>: <span class="ok">pass 4.09×</span></div><div class="step">round 2 · <b>Tiled IKJ Matrix Multiplication</b>: <span class="ok">pass 13.26×</span></div><div class="step">round 2 · <b>Inner Loop Accumulation Buffer</b>: <span class="ok">pass 8.03×</span></div><div class="step">round 3 · <b>Register-based Micro-kernel for C accumulation</b>: <span class="ok">pass 2.38×</span></div><div class="step">round 3 · <b>Compiler Hinting and Loop Structure Optimization</b>: <span class="no">cbmc</span> → <span class="ok">pass 11.13×</span></div><pre><code>#include &lt;stdint.h&gt;
+#include &lt;string.h&gt;
+
+void kernel(const int32_t *restrict a, const int32_t *restrict b, int n, int32_t *restrict c) {
+    if (n &lt;= 0) return;
+    memset(c, 0, (size_t)n * n * sizeof(int32_t));
+    const int block_size = 32;
+    for (int ii = 0; ii &lt; n; ii += block_size) {
+        int i_max = (ii + block_size &gt; n) ? n : (ii + block_size);
+        for (int kk = 0; kk &lt; n; kk += block_size) {
+            int k_max = (kk + block_size &gt; n) ? n : (kk + block_size);
+            for (int i = ii; i &lt; i_max; ++i) {
+                const int32_t *restrict row_a = &amp;a[i * n];
+                int32_t *restrict row_c = &amp;c[i * n];
+                for (int k = kk; k &lt; k_max; ++k) {
+                    int32_t val_a = row_a[k];
+                    const int32_t *restrict row_b = &amp;b[k * n];
+                    for (int j = 0; j &lt; n; ++j) {
+                        row_c[j] += val_a * row_b[j];
+                    }
+                }
+            }
+        }
+    }
+}
+</code></pre></details><details><summary>dot_f32 — 7.09× · fuzz</summary><div class="step">round 1 · <b>Multiple Accumulators (Unrolling/Accumulator Splitting)</b>: <span class="ok">pass 7.09×</span></div><div class="step">round 1 · <b>Explicit 4-way Block Accumulation with Restrict</b>: <span class="ok">pass 3.97×</span></div><div class="step">round 2 · <b>Wider Unrolling and Accumulator Splitting</b>: <span class="ok">pass 0.85×</span></div><div class="step">round 2 · <b>Alignment Assumptions (__builtin_assume_aligned)</b>: <span class="ok">pass 7.08×</span></div><div class="step">round 3 · <b>vectorize</b>: <span class="ok">pass 0.86×</span></div><pre><code>#include &lt;stddef.h&gt;
+
+float kernel(const float *restrict a, const float *restrict b, int n) {
+    float s0 = 0.0f;
+    float s1 = 0.0f;
+    float s2 = 0.0f;
+    float s3 = 0.0f;
+    float s4 = 0.0f;
+    float s5 = 0.0f;
+    float s6 = 0.0f;
+    float s7 = 0.0f;
+
+    int i = 0;
+    int limit = n &amp; ~7;
+
+    for (; i &lt; limit; i += 8) {
+        s0 += a[i+0] * b[i+0];
+        s1 += a[i+1] * b[i+1];
+        s2 += a[i+2] * b[i+2];
+        s3 += a[i+3] * b[i+3];
+        s4 += a[i+4] * b[i+4];
+        s5 += a[i+5] * b[i+5];
+        s6 += a[i+6] * b[i+6];
+        s7 += a[i+7] * b[i+7];
+    }
+
+    float sum = (s0 + s1) + (s2 + s3) + (s4 + s5) + (s6 + s7);
+
+    for (; i &lt; n; i++) {
+        sum += a[i] * b[i];
+    }
+
+    return sum;
+}
+</code></pre></details><details><summary>conv1d_i16 — 5.11× · fuzz</summary><div class="step">round 1 · <b>Explicit Unrolling and Vectorization Assistance</b>: <span class="ok">pass 0.44×</span></div><div class="step">round 1 · <b>Register Blocking / Accumulator Splitting</b>: <span class="ok">pass 0.49×</span></div><div class="step">round 2 · <b>Manual Unrolling and Vectorization via C Loop Structure</b>: <span class="ok">pass 0.43×</span></div><div class="step">round 2 · <b>Explicit Accumulator Splitting and Restrict Qualifiers</b>: <span class="ok">pass 5.07×</span></div><div class="step">round 3 · <b>Outer loop unrolling and pipelining</b>: <span class="ok">pass 0.44×</span></div><div class="step">round 3 · <b>Pointer arithmetic optimization</b>: <span class="ok">pass 5.13×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+void kernel(const int16_t * restrict x, const int16_t * restrict w, int n, int32_t * restrict y) {
+    for (int i = 0; i &lt; n; i++) {
+        int32_t acc0 = 0;
+        int32_t acc1 = 0;
+        int32_t acc2 = 0;
+        
+        acc0 += (int32_t)x[i + 0] * w[0];
+        acc0 += (int32_t)x[i + 1] * w[1];
+        acc0 += (int32_t)x[i + 2] * w[2];
+        acc0 += (int32_t)x[i + 3] * w[3];
+        acc0 += (int32_t)x[i + 4] * w[4];
+
+        acc1 += (int32_t)x[i + 5] * w[5];
+        acc1 += (int32_t)x[i + 6] * w[6];
+        acc1 += (int32_t)x[i + 7] * w[7];
+        acc1 += (int32_t)x[i + 8] * w[8];
+        acc1 += (int32_t)x[i + 9] * w[9];
+
+        acc2 += (int32_t)x[i + 10] * w[10];
+        acc2 += (int32_t)x[i + 11] * w[11];
+        acc2 += (int32_t)x[i + 12] * w[12];
+        acc2 += (int32_t)x[i + 13] * w[13];
+        acc2 += (int32_t)x[i + 14] * w[14];
+
+        y[i] = acc0 + acc1 + acc2;
+    }
+}
+</code></pre></details><details><summary>gcd_pairs — 2.26× · fuzz</summary><div class="step">round 1 · <b>vectorize</b>: <span class="ok">pass 1.92×</span></div><div class="step">round 2 · <b>Optimized Binary GCD for small bounded inputs</b>: <span class="ok">pass 1.92×</span></div><div class="step">round 2 · <b>Loop unrolling factor 4</b>: <span class="ok">pass 1.96×</span></div><div class="step">round 3 · <b>Optimized GCD for small bounded inputs via lookup or simpler subtraction loop</b>: <span class="no">compile</span> → <span class="ok">pass 2.26×</span></div><div class="step">round 3 · <b>Loop unrolling factor 8</b>: <span class="ok">pass 1.94×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+static inline uint32_t gcd(uint32_t a, uint32_t b) {
+    while (b != 0) {
+        uint32_t temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+void kernel(const uint32_t * restrict a, const uint32_t * restrict b, int n, uint32_t * restrict g) {
+    for (int i = 0; i &lt; n; i++) {
+        g[i] = gcd(a[i], b[i]);
+    }
+}
+</code></pre></details><details><summary>histogram_u8 — 1.32× · fuzz+proof</summary><div class="step">round 1 · <b>Private Local Histograms / Accumulator Splitting</b>: <span class="ok">pass 1.28×</span></div><div class="step">round 1 · <b>Manual Loop Unrolling with Independent Accumulators</b>: <span class="ok">pass 1.21×</span></div><div class="step">round 2 · <b>Wider Accumulator Splitting (8-way or 16-way)</b>: <span class="ok">pass 1.42×</span></div><div class="step">round 2 · <b>Inline Zero-Initialization of Local Histograms</b>: <span class="ok">pass 1.30×</span></div><div class="step">round 3 · <b>Flat 2D Local Histogram Array with 8-way Interleaved Access</b>: <span class="ok">pass 1.32×</span></div><div class="step">round 3 · <b>Consolidated Zero-Initialization of Local Histograms</b>: <span class="ok">pass 1.32×</span></div><pre><code>#include &lt;stdint.h&gt;
+
+void kernel(const uint8_t *restrict data, int n, int32_t *restrict hist) {
+    for (int v = 0; v &lt; 256; v++) {
+        hist[v] = 0;
+    }
+
+    int32_t h0[256] = {0};
+    int32_t h1[256] = {0};
+    int32_t h2[256] = {0};
+    int32_t h3[256] = {0};
+    int32_t h4[256] = {0};
+    int32_t h5[256] = {0};
+    int32_t h6[256] = {0};
+    int32_t h7[256] = {0};
+
+    int i = 0;
+    for (; i &lt;= n - 8; i += 8) {
+        h0[data[i + 0]]++;
+        h1[data[i + 1]]++;
+        h2[data[i + 2]]++;
+        h3[data[i + 3]]++;
+        h4[data[i + 4]]++;
+        h5[data[i + 5]]++;
+        h6[data[i + 6]]++;
+        h7[data[i + 7]]++;
+    }
+
+    for (; i &lt; n; i++) {
+        h0[data[i]]++;
+    }
+
+    for (int v = 0; v &lt; 256; v++) {
+        hist[v] = h0[v] + h1[v] + h2[v] + h3[v] + h4[v] + h5[v] + h6[v] + h7[v];
+    }
+}
+</code></pre></details><details><summary>crc32_bitwise — 1.00× · none</summary><div class="step">round 1 · <b>CRC-32 256-entry table lookup (table-driven)</b>: <span class="no">compile</span> → <span class="no">compile</span> → <span class="no">fuzz</span></div><div class="step">round 1 · <b>Slicing-by-4 / Slicing-by-8 CRC-32 algorithm</b>: <span class="no">compile</span> → <span class="no">compile</span> → <span class="no">compile</span></div><div class="step">round 2 · <b>vectorize</b>: <span class="no">guard</span> → <span class="no">fuzz</span> → <span class="no">fuzz</span></div><pre><code>uint32_t kernel(const uint8_t *data, int n) {
+    uint32_t crc = 0xFFFFFFFFu;
+    for (int i = 0; i &lt; n; i++) {
+        crc ^= data[i];
+        for (int b = 0; b &lt; 8; b++) {
+            if (crc &amp; 1u)
+                crc = (crc &gt;&gt; 1) ^ 0xEDB88320u;
+            else
+                crc = crc &gt;&gt; 1;
+        }
+    }
+    return ~crc;
+}
+</code></pre></details><details><summary>rgb_to_gray — 1.00× · none</summary><div class="step">round 1 · <b>Fixed-point integer arithmetic conversion</b>: <span class="no">compile</span> → <span class="no">fuzz</span> → <span class="no">compile</span></div><div class="step">round 1 · <b>Loop unrolling and pointer optimization</b>: <span class="no">fuzz</span> → <span class="ok">pass 1.00×</span></div><div class="step">round 2 · <b>Fixed-point arithmetic conversion</b>: <span class="no">compile</span> → <span class="no">compile</span> → <span class="no">guard</span></div><div class="step">round 2 · <b>Manual loop unrolling and SIMD-friendly structure</b>: <span class="no">fuzz</span> → <span class="no">compile</span> → <span class="no">fuzz</span></div><pre><code>void kernel(const uint8_t *rgb, int n, uint8_t *gray) {
+    for (int i = 0; i &lt; n; i++) {
+        double r = rgb[3 * i], g = rgb[3 * i + 1], b = rgb[3 * i + 2];
+        gray[i] = (uint8_t)(0.299 * r + 0.587 * g + 0.114 * b + 0.5);
+    }
+}
+</code></pre></details><details><summary>transpose_f32 — 1.00× · none</summary><div class="step">round 1 · <b>Cache Tiling (Blocking)</b>: <span class="ok">pass 1.05×</span></div><div class="step">round 1 · <b>Loop Unrolling and Vectorization Optimization</b>: <span class="ok">pass 0.95×</span></div><div class="step">round 2 · <b>Cache Blocking (Tiling) with Remainder Handling</b>: <span class="ok">pass 1.00×</span></div><div class="step">round 2 · <b>Recursive Divide-and-Conquer Transpose</b>: <span class="no">fuzz</span> → <span class="ok">pass 1.03×</span></div><pre><code>void kernel(const float *a, int n, float *b) {
+    for (int j = 0; j &lt; n; j++)
+        for (int i = 0; i &lt; n; i++)
+            b[j * n + i] = a[i * n + j];
+}
+</code></pre></details>
+</main><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el=>{
+ el.addEventListener('mousemove',e=>{tip.textContent=el.dataset.tip;tip.style.display='block';
+  tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';});
+ el.addEventListener('mouseleave',()=>tip.style.display='none');});
+</script></body></html>

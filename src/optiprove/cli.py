@@ -191,7 +191,7 @@ def doctor():
     t.add_row(
         "GEMINI_API_KEY", "set" if os.getenv("GEMINI_API_KEY") else "missing (see .env.example)"
     )
-    t.add_row("model", os.getenv("OPTIPROVE_MODEL", "gemini-3.5-flash (default)"))
+    t.add_row("model", os.getenv("OPTIPROVE_MODEL", "gemini-3.5-flash-lite (default)"))
     console.print(t)
 
 

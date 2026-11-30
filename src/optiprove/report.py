@@ -149,7 +149,7 @@ def build_report(run_dirs: list[Path], out: Path) -> None:
     kernels = [r["kernel"] for r in sorted(base["rows"], key=lambda r: -r["speedup"])]
     s = base["summary"]
     tiles = [
-        (f"{s['geomean_speedup']:.2f}×", "geomean speedup over clang/gcc -O3"),
+        (f"{s['geomean_speedup']:.2f}×", "geomean speedup over the -O3 reference"),
         (f"{s['improved_kernels']}/{s['kernels']}", "kernels made ≥1.1× faster"),
         (f"{s['proved_kernels']}", "results also proved with CBMC"),
         (f"${s['cost_usd']:.2f}", f"LLM cost ({s.get('model', '')})"),
@@ -178,7 +178,8 @@ def build_report(run_dirs: list[Path], out: Path) -> None:
         f"<tr><td>{lbl}</td><td>{runs[m]['summary']['geomean_speedup']:.2f}×</td>"
         f"<td>{runs[m]['summary']['improved_kernels']}</td>"
         f"<td>{runs[m]['summary']['llm_calls']}</td><td>${runs[m]['summary']['cost_usd']:.3f}</td>"
-        f"<td>{runs[m]['summary']['seconds']:.0f}</td></tr>"
+        f"<td>{runs[m]['summary']['seconds']:.0f}</td>"
+        f"<td>{html.escape(str(runs[m]['summary'].get('model', '')))}</td></tr>"
         for m, lbl in present
     )
     agent_details = _details(runs["agent"]) if "agent" in runs else ""
@@ -192,7 +193,7 @@ Speedups are against the reference compiled with the same -O3 flags. Rejected ou
 <h2>Speedup per kernel (log scale)</h2><div class="legend">{legend}</div>
 <div class="chart">{_chart(runs, kernels)}</div>
 <h2>Methods</h2><div class="tw"><table><tr><th>method</th><th>geomean</th><th>improved</th>
-<th>LLM calls</th><th>cost</th><th>time s</th></tr>{summary_rows}</table></div>
+<th>LLM calls</th><th>cost</th><th>time s</th><th>models that answered</th></tr>{summary_rows}</table></div>
 <h2>Per kernel</h2><div class="tw"><table><tr><th>kernel</th>{head}<th>verification</th></tr>
 {"".join(body)}</table></div>
 <h2>What the agent tried</h2>{agent_details}
