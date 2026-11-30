@@ -10,9 +10,11 @@ Two backends share one interface:
 
 from __future__ import annotations
 
+import os
 import platform
 import shutil
 import subprocess
+import sys
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
@@ -104,6 +106,14 @@ def _probe_sanitizers(cc: str) -> str:
     return result
 
 
+def _same_user() -> list[str]:
+    """On Linux, bind mounts keep host ownership, and pytest's temp dirs are mode 0700. Run as
+    the host user so the container can write there. Docker Desktop (macOS) maps this itself."""
+    if sys.platform != "linux":
+        return []
+    return ["--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp"]
+
+
 class DockerRunner(Runner):
     """Executes commands inside a locked-down container. Paths under ``root`` map to /work."""
 
@@ -136,6 +146,7 @@ class DockerRunner(Runner):
                 "--security-opt",
                 "no-new-privileges",
                 # ASan needs ptrace-free personality changes on some kernels; keep default seccomp.
+                *_same_user(),
                 "-v",
                 f"{self.root}:/work",
                 "-w",

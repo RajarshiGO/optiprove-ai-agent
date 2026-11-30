@@ -6,7 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv venv --python 3.12 && uv pip install -e ".[dev,mcp]"
+        with:
+          enable-cache: false
+      - run: uv venv --python 3.12 && uv pip install -e ".[dev,mcp]" pytest-github-actions-annotate-failures
       - run: .venv/bin/ruff check src tests
       - name: Build sandbox image (gcc + CBMC)
         run: docker build -t optiprove-sandbox -f docker/Dockerfile .

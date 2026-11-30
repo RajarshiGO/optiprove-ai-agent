@@ -2,6 +2,7 @@
 
 **AI agents that make C code faster, and a verifier that proves they did not break it.**
 
+[![CI](https://github.com/RajarshiGO/optiprove-ai-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RajarshiGO/optiprove-ai-agent/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
 ![Agents: Gemini](https://img.shields.io/badge/agents-Gemini%20function%20calling-8e75b2)
 ![Verified: CBMC](https://img.shields.io/badge/verified-CBMC%20%2B%20ASan%20%2B%20fuzzing-1baf7a)
