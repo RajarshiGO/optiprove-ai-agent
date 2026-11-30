@@ -54,9 +54,9 @@ answer as the original for every array of up to four elements with values betwee
 1000. The faster one runs in about 0.017 milliseconds, **7,298 times faster** than the reference.
 The whole search took five model calls and cost about four US cents.
 
-In a separate test, the same model was asked just once to optimize this function, with no tools,
-no checks and no second chance. Its answer looked almost the same, but it returned 0 for an array
-holding the single number -1000, where the right answer is -1000. A tool that only measured speed would have reported a 6,800x improvement and shipped a
+In a separate test, the smaller Gemini 3.5 Flash-Lite model was asked just once to optimize this
+function, with no tools, no checks and no second chance. Its answer looked almost the same, but it
+returned 0 for an array holding the single number -1000, where the right answer is -1000. A tool that only measured speed would have reported a 6,800x improvement and shipped a
 bug. OptiProve's verifier rejected it at once and printed the failing input.
 
 ## Why you cannot just trust the model

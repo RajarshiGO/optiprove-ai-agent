@@ -144,7 +144,13 @@ def summarize(mode: str, rows: list[dict], cfg, meter) -> dict:
         "llm_calls": int(sum(r.get("llm", {}).get("calls", 0) for r in rows)),
         "seconds": round(sum(r.get("seconds", 0) for r in rows), 1),
         "model": meter.model if meter else "",
+        # Which models really answered (fallbacks included); cached replays are not counted.
+        "models": {m: v["calls"] for m, v in meter.snapshot()["by_model"].items()} if meter else {},
     }
+    if len(s["models"]) == 1:
+        s["model"] = next(iter(s["models"]))
+    elif s["models"]:
+        s["model"] = ", ".join(f"{m} x{n}" for m, n in s["models"].items())
     if mode != "agent":
         s["first_sample_wrong_rate"] = round(
             sum(r.get("first_sample_wrong", False) for r in rows) / max(1, len(rows)), 3
